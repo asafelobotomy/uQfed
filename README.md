@@ -149,6 +149,7 @@ Two limits come from the site, not from this stylesheet:
 | `--ui-skip-offscreen` | `on` | `on`, `off` | Posts outside the visible part of the feed aren't laid out until you scroll near them, which makes long feeds lighter. Turn it off if the scrollbar jumps while scrolling. It is never applied to comment threads. |
 | `--ui-timestamps` | `relative` | `relative`, `both`, `exact` | `relative` is the site's own "3 hours ago". `both` adds the date and time after it, and `exact` shows only the date and time, as `2026-12-02 12:48`. The time is in UTC, not your local time, because that is how the site stores it. |
 | `--ui-nsfw` | `show` | `show`, `blur`, `hide`, `only` | What happens to posts marked NSFW in the feed. `blur` blurs their pictures and videos until you point at them (or reach them with the Tab key). `hide` removes those posts. `only` removes every post that is not marked NSFW. Tile view is not affected, because tiles carry no NSFW mark. |
+| `--ui-emoji-picker` | `compact` | `compact`, `site` | How the "React with an emoji" picker looks. `compact` makes it a small panel at the bottom of the window (a full-width sheet on phones) with the page behind it left undimmed, the categories on one line, and a tighter grid in the theme's colours. `site` keeps the site's own centred pop-up. The picker cannot open under the button you pressed, and it still takes a moment to appear: the site downloads its contents each time. |
 | `--ui-lurk` | `off` | `on`, `off` | Vote buttons are greyed and cannot be pressed, so you never vote by accident. |
 
 ### Hide things
@@ -161,6 +162,7 @@ All of these are `off` by default; set one to `on` to hide that thing.
 | `--ui-hide-bots` | Posts from bot accounts |
 | `--ui-hide-flair` | Flair on posts and next to names (the original-poster mark stays) |
 | `--ui-hide-reactions` | Emoji reactions and the button that adds one |
+| `--ui-hide-custom-emoji` | The "custom" tab in the emoji picker, which holds thousands of small pictures |
 | `--ui-hide-donate` | The Donate link in the top bar |
 | `--ui-hide-sidebar-lists` | New communities, Active communities and New instances in the home sidebar |
 | `--ui-hide-events` | Upcoming events in the home sidebar |
@@ -213,7 +215,7 @@ many of its posts are hidden.
 
 ## Version
 
-This is version 1.0.0. The version is written on the first line of both stylesheets, so
+This is version 1.1.0. The version is written on the first line of both stylesheets, so
 you can tell which one you have pasted into the site.
 
 ## Support

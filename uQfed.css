@@ -1,4 +1,4 @@
-/* uQfed 1.0.0: a custom theme for PieFed sites — paste into Settings > Additional CSS.
+/* uQfed 1.1.0: a custom theme for PieFed sites — paste into Settings > Additional CSS.
  * Built on top of PieFed's Amethyst theme; also checked on piefed.social with its default theme.
  *
  * ======================= SETTINGS =======================
@@ -52,6 +52,7 @@
     --ui-skip-offscreen: on;       /* on | off   faster scrolling on long feeds; turn off if the scrollbar jumps */
     --ui-timestamps: relative;     /* relative = "3 hours ago" | both = that plus the date and time | exact = date and time only (UTC) */
     --ui-nsfw: show;               /* posts marked NSFW in the feed: show | blur = blurred until you point at them | hide | only = hide everything else */
+    --ui-emoji-picker: compact;    /* compact = a small panel at the bottom of the window, page not dimmed | site = the site's own pop-up */
     --ui-lurk: off;                /* on | off   vote buttons cannot be pressed, so you never vote by accident */
 
     /* --- hide things you don't want --- */
@@ -59,6 +60,7 @@
     --ui-hide-bots: off;           /* on | off   posts from bot accounts */
     --ui-hide-flair: off;          /* on | off   flair on posts and next to names */
     --ui-hide-reactions: off;      /* on | off   emoji reactions and the button that adds one */
+    --ui-hide-custom-emoji: off;   /* on | off   the "custom" tab in the emoji picker (thousands of small pictures) */
     --ui-hide-donate: off;         /* on | off   the Donate link in the top bar */
     --ui-hide-sidebar-lists: off;  /* on | off   New communities, Active communities and New instances in the home sidebar */
     --ui-hide-events: off;         /* on | off   Upcoming events in the home sidebar */
@@ -2308,5 +2310,131 @@ body {
 @container style(--ui-hide-tags: on) {
     #recent_tags_card {
         display: none;
+    }
+}
+
+/* ---------- emoji picker: a small panel at the bottom of the window ----------
+ * The site opens one shared pop-up for the whole page, so it cannot sit under the button
+ * you pressed; it gets a fixed, predictable place instead. */
+@container style(--ui-emoji-picker: compact) {
+    #reaction_dialog[open] {
+        inset: auto auto 16px 50%;
+        translate: -50% 0;
+        margin: 0;
+        width: min(424px, calc(100vw - 24px));
+        max-width: none;
+        max-height: min(430px, calc(100dvh - 32px));
+        padding: 8px;
+        overflow: hidden;
+    }
+
+    #reaction_dialog::backdrop {
+        background-color: transparent;
+    }
+
+    #reaction_dialog > div:first-child {
+        margin: 0 0 6px !important;
+        padding-left: 4px;
+    }
+
+    #reaction_dialog h5 {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--ui-text-muted);
+    }
+
+    /* the row of categories: one line you can slide, with the current one marked
+       (the site writes its own colours and spacing straight onto these parts, hence "important") */
+    #reaction_dialog .emoji-categories {
+        flex-wrap: nowrap !important;
+        gap: 2px !important;
+        overflow-x: auto !important;
+        scrollbar-width: none;
+        padding: 0 0 4px !important;
+        background: transparent !important;
+    }
+
+    #reaction_dialog .emoji-category {
+        flex: 0 0 auto;
+        min-width: 32px;
+        height: 32px;
+        padding: 2px 6px !important;
+        font-size: 1rem !important;
+        line-height: 1;
+        background: transparent !important;
+        color: var(--ui-text-muted) !important;
+        border-radius: var(--ui-radius-inner) !important;
+    }
+
+    #reaction_dialog .emoji-category:hover {
+        background: var(--ui-surface-alt) !important;
+    }
+
+    #reaction_dialog .emoji-category.active {
+        background: var(--ui-surface-alt) !important;
+        box-shadow: inset 0 -2px 0 var(--ui-accent);
+        color: var(--ui-text) !important;
+    }
+
+    #reaction_dialog .emoji-grid {
+        grid-template-columns: repeat(auto-fill, minmax(36px, 1fr)) !important;
+        gap: 2px !important;
+        max-height: min(300px, calc(100dvh - 150px)) !important;
+        padding: 6px 2px 2px !important;
+        background: transparent !important;
+        scrollbar-width: thin;
+        scrollbar-color: var(--ui-overlay) transparent;
+        overscroll-behavior: contain;
+    }
+
+    #reaction_dialog .emoji-item {
+        display: grid;
+        place-items: center;
+        width: auto !important;
+        height: 36px !important;
+        padding: 0 !important;
+        font-size: 1.3rem !important;
+        line-height: 1;
+        border-radius: var(--ui-radius-inner) !important;
+    }
+
+    #reaction_dialog .emoji-item:hover,
+    #reaction_dialog .emoji-item:focus-visible {
+        background: var(--ui-surface-alt) !important;
+    }
+
+    /* custom pictures: only the ones in view are drawn */
+    #reaction_dialog .emoji-grid[data-category="custom"] .emoji-item {
+        content-visibility: auto;
+        contain-intrinsic-size: 36px;
+    }
+
+    @media (max-width: 575.98px) {
+        #reaction_dialog[open] {
+            inset: auto 0 0 0;
+            translate: none;
+            width: 100%;
+            border-radius: var(--ui-radius) var(--ui-radius) 0 0 !important;
+        }
+    }
+}
+
+@container style(--ui-emoji-picker: compact) and style(--ui-motion: on) {
+    @media (prefers-reduced-motion: no-preference) {
+        #reaction_dialog[open] {
+            transition: opacity 120ms ease-out, margin-bottom 120ms ease-out;
+
+            @starting-style {
+                opacity: 0;
+                margin-bottom: -10px;
+            }
+        }
+    }
+}
+
+@container style(--ui-hide-custom-emoji: on) {
+    #reaction_dialog .emoji-category[data-category="custom"],
+    #reaction_dialog .emoji-grid[data-category="custom"] {
+        display: none !important;
     }
 }

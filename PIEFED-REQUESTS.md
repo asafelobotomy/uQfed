@@ -80,3 +80,18 @@ visited-link colour, which is per browser and is lost when history is cleared.
 
 **Request:** a class such as `read` on feed posts the signed-in user has opened, so read
 posts look the same on every device.
+
+### 8. Make the emoji reaction picker lighter
+
+**Now:** every time the picker opens, the page downloads its whole contents again. On one
+site that was 381 KB and about two seconds, holding roughly 32,000 elements, of which
+about 15,700 are custom-emoji pictures that all start loading at once.
+
+**Request:**
+
+- load the custom emoji only when the "custom" tab is opened;
+- add `loading="lazy"` to the custom-emoji pictures;
+- keep the picker's contents after the first open instead of fetching them again;
+- mark the button that opened the picker (for example with `aria-expanded="true"`), so a
+  theme can place the picker next to it.
+
