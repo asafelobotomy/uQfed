@@ -91,7 +91,13 @@ about 15,700 are custom-emoji pictures that all start loading at once.
 
 - load the custom emoji only when the "custom" tab is opened;
 - add `loading="lazy"` to the custom-emoji pictures;
-- keep the picker's contents after the first open instead of fetching them again;
+- keep the picker's contents after the first open instead of fetching them again. The
+  list is requested from a separate address for each post (`/post/<id>/emoji_list`) although
+  the reply is the same for every post, and it is sent with
+  `Cache-Control: no-store, no-cache`, so the browser may not reuse it. One shared address
+  with a cache lifetime would let the browser keep it. Measured over four opens: 381 KB
+  compressed (3.9 MB unpacked), 0.6 to 1.3 seconds waiting for the server and about
+  0.4 seconds downloading;
 - mark the button that opened the picker (for example with `aria-expanded="true"`), so a
   theme can place the picker next to it.
 
