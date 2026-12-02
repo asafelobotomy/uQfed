@@ -1,4 +1,4 @@
-/* uQfed 1.1.0: a custom theme for PieFed sites — paste into Settings > Additional CSS.
+/* uQfed 1.1.1: a custom theme for PieFed sites — paste into Settings > Additional CSS.
  * Built on top of PieFed's Amethyst theme; also checked on piefed.social with its default theme.
  *
  * ======================= SETTINGS =======================
@@ -2415,6 +2415,20 @@ body {
             translate: none;
             width: 100%;
             border-radius: var(--ui-radius) var(--ui-radius) 0 0 !important;
+            padding-bottom: max(8px, env(safe-area-inset-bottom));
+        }
+
+        /* all eleven tabs fit the width of a phone: the ten symbols share the room, "custom" keeps its word */
+        #reaction_dialog .emoji-category {
+            flex: 1 1 0;
+            min-width: 0;
+            padding-inline: 0 !important;
+        }
+
+        #reaction_dialog .emoji-category[data-category="custom"] {
+            flex: 0 0 auto;
+            padding-inline: 6px !important;
+            font-size: 0.8rem !important;
         }
     }
 }
