@@ -1,5 +1,7 @@
 # uQfed: a custom theme for PieFed sites
 
+<p align="center"><a href="https://ko-fi.com/U5R225QZH3"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Support me on Ko-fi"></a></p>
+
 A stylesheet for the **Additional CSS** box in PieFed's user settings. It restyles the site
 with seven colour themes, a card-style feed, several ways to show pictures and video, a
 sliding gallery for posts with more than one picture, threaded comment lines and a handful
@@ -7,6 +9,15 @@ of on/off options, all controlled from one settings block at the top of the file
 
 It was built and tested on a PieFed site with the **Amethyst** theme selected, in Chrome. It was also tried on piefed.social, logged out and on that site's
 default theme (home feed, a community, and a post with 82 comments), and applied cleanly.
+
+## Screenshots
+
+Taken on piefed.social with the stylesheet applied. Each shows a different colour theme.
+
+| | |
+|---|---|
+| ![A community feed in the Matcha theme](screenshots/feed-matcha.jpg) Card feed, Matcha | ![Tile view in the Velvet theme](screenshots/tiles-velvet.jpg) Tile view, Velvet |
+| ![A comment thread in the Dracula theme](screenshots/comments-dracula.jpg) Comment threads, Dracula | ![A post in the light Gruvbox theme](screenshots/post-gruvbox-light.jpg) A post, Gruvbox light |
 
 ## Files
 
@@ -16,6 +27,7 @@ default theme (home feed, a community, and a post with 82 comments), and applied
 | `uQfed.css` | Reading or editing the rules themselves. Same styles, written out with comments. |
 | `tools/build.py` | Rebuilding the compact file after you edit the readable one. |
 | `tools/smoke-test.js` | Checking a page for problems (see [Checking a page](#checking-a-page)). |
+| `screenshots/` | The pictures above. |
 | `LICENSE` | The MIT licence: use, change and share it freely, keeping the notice. |
 | `IMPROVEMENT-PLAN.md` | What could be improved next, and what a stylesheet cannot do. |
 | `PIEFED-REQUESTS.md` | Bugs and feature requests for PieFed itself, ready to file, covering what the stylesheet cannot do. |
@@ -198,6 +210,15 @@ many of its posts are hidden.
   feed, the menus and a multi-picture post, and twelve page types at phone size (375
   pixels, with touch emulation and the site's own scripts running). It has not been tried
   on a real phone; `IMPROVEMENT-PLAN.md` has a five-minute checklist for that.
+
+## Version
+
+This is version 1.0.0. The version is written on the first line of both stylesheets, so
+you can tell which one you have pasted into the site.
+
+## Support
+
+uQfed is free. If you like it, you can [buy me a coffee on Ko-fi](https://ko-fi.com/U5R225QZH3).
 
 ## Checking a page
 
