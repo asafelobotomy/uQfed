@@ -1,0 +1,25 @@
+name: Bug report
+description: Something looks wrong or does not work with the stylesheet
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you expected, what you saw instead, and on which page. A screenshot helps.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: uQfed version
+  - type: input
+    id: theme
+    attributes:
+      label: Theme and settings
+      description: The --ui-theme value, dark or light, and any settings you changed.
+  - type: input
+    id: site
+    attributes:
+      label: PieFed site and browser
+      description: For example piefed.social, Chrome 140.
