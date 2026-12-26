@@ -1,0 +1,12 @@
+# Checks for a CirrusUX server that keeps this repository (CirrusUX docs/BUILDS.md).
+# Written from .github/workflows/ci.yml: each job there is a step here, run one
+# after another. Steps marked root install packages, so the server needs BUILD_ROOT=yes.
+timeout: 30m
+git: true
+steps:
+  # Compact stylesheet is up to date
+  - name: build
+    image: python:3
+    commands:
+      - python3 tools/build.py
+      - git diff --exit-code -- uQfed.min.css
